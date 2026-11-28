@@ -1,0 +1,740 @@
+/* ============================================
+   ARCHITECTURAL HERO PROPOSAL (/propuesta)
+   Theme: Tectonic Editorial · Fine CAD Planimetry
+   ============================================ */
+
+.arch-hero-section {
+  position: relative;
+  background-color: var(--colors--theme-white);
+  padding-top: clamp(92px, 10vh, 112px);
+  padding-bottom: clamp(36px, 5vh, 68px);
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(13, 15, 18, 0.1);
+}
+
+/* Fine orthogonal architectural grid */
+.arch-hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(13, 15, 18, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13, 15, 18, 0.028) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.arch-hero-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+
+/* --- Top Architectural Meta Bar --- */
+.arch-hero-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid rgba(13, 15, 18, 0.14);
+  border-bottom: 1px solid rgba(13, 15, 18, 0.14);
+  margin-bottom: clamp(20px, 2.8vh, 34px);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(13, 15, 18, 0.68);
+  animation: archFadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.arch-topbar-left,
+.arch-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arch-status-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--colors--theme-orange);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.arch-topbar-code {
+  color: var(--colors--theme-black);
+  font-weight: 800;
+}
+
+.arch-topbar-sep {
+  color: rgba(13, 15, 18, 0.28);
+}
+
+.arch-topbar-mono {
+  font-family: monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: rgba(13, 15, 18, 0.55);
+}
+
+/* --- Main 12-Column Asymmetric Architectural Split --- */
+.arch-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 3.4vw, 56px);
+  align-items: stretch;
+}
+
+/* --- Left Column: Editorial & Tectonic Statement --- */
+.arch-hero-editorial {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: clamp(16px, 2.2vw, 36px);
+  border-right: 1px solid rgba(13, 15, 18, 0.12);
+  animation: archFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.arch-editorial-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.arch-eyebrow-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+.arch-eyebrow-line {
+  width: 28px;
+  height: 1.5px;
+  background-color: var(--colors--theme-orange);
+  display: inline-block;
+}
+
+.arch-eyebrow-text {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a6d00;
+}
+
+.arch-hero-title {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(34px, 3.45vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--colors--theme-black);
+  margin-bottom: clamp(16px, 2.4vh, 26px);
+}
+
+.arch-title-solid {
+  font-weight: 600;
+  color: #0d0f12;
+}
+
+.arch-title-italic {
+  font-weight: 300;
+  font-style: italic;
+  color: #2f3338;
+  padding-left: 0.04em;
+}
+
+.arch-title-dot {
+  color: var(--colors--theme-orange);
+}
+
+.arch-hero-lead {
+  font-size: clamp(14.5px, 1.08vw, 16.5px);
+  line-height: 1.66;
+  color: #3d4045;
+  max-width: 500px;
+  margin-bottom: clamp(22px, 3vh, 34px);
+}
+
+/* --- Architectural Action Buttons --- */
+.arch-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(24px, 3.2vh, 38px);
+}
+
+.arch-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 26px;
+  background-color: #0d0f12;
+  color: var(--colors--theme-white);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid #0d0f12;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+
+.arch-btn-primary:hover {
+  background-color: var(--colors--theme-orange);
+  border-color: var(--colors--theme-orange);
+  color: #0d0f12;
+  transform: translateY(-2px);
+}
+
+.arch-btn-corner {
+  position: absolute;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--colors--theme-orange);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.arch-btn-corner.tl { top: -7px; left: -4px; }
+.arch-btn-corner.tr { top: -7px; right: -4px; }
+.arch-btn-corner.bl { bottom: -7px; left: -4px; }
+.arch-btn-corner.br { bottom: -7px; right: -4px; }
+
+.arch-btn-primary:hover .arch-btn-corner {
+  opacity: 1;
+  color: #0d0f12;
+}
+
+.arch-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  background-color: rgba(255, 255, 255, 0.38);
+  color: #0d0f12;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(13, 15, 18, 0.2);
+  border-radius: 2px;
+  transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+}
+
+.arch-btn-secondary:hover {
+  border-color: #0d0f12;
+  background-color: rgba(255, 255, 255, 0.75);
+  transform: translateY(-2px);
+}
+
+.arch-btn-code {
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(13, 15, 18, 0.45);
+}
+
+/* --- Bottom Tectonic Specs Strip --- */
+.arch-specs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(13, 15, 18, 0.14);
+  padding-top: clamp(14px, 2vh, 20px);
+  gap: 16px;
+}
+
+.arch-spec-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-left: 1px solid rgba(13, 15, 18, 0.1);
+  padding-left: 12px;
+}
+
+.arch-spec-cell:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+.arch-spec-kicker {
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #8a6d00;
+}
+
+.arch-spec-value {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #0d0f12;
+}
+
+.arch-spec-note {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(13, 15, 18, 0.6);
+}
+
+/* --- Right Column: Architectural Sheet Frame --- */
+.arch-hero-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  animation: archFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.arch-frame-sheet {
+  background-color: rgba(255, 255, 255, 0.52);
+  border: 1px solid rgba(13, 15, 18, 0.16);
+  border-radius: 2px;
+  padding: 12px;
+  box-shadow: 0 24px 60px rgba(13, 15, 18, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.arch-frame-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 2px 4px 10px 4px;
+  border-bottom: 1px solid rgba(13, 15, 18, 0.1);
+  margin-bottom: 10px;
+}
+
+.arch-frame-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.arch-frame-code {
+  font-family: monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0d0f12;
+}
+
+.arch-frame-scale {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(13, 15, 18, 0.5);
+}
+
+.arch-reel-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid rgba(13, 15, 18, 0.18);
+  border-radius: 2px;
+  background-color: transparent;
+  font-family: var(--font-family);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0d0f12;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.arch-reel-toggle:hover,
+.arch-reel-toggle.active {
+  background-color: #0d0f12;
+  border-color: #0d0f12;
+  color: var(--colors--theme-white);
+}
+
+.arch-reel-icon {
+  color: var(--colors--theme-orange);
+  font-size: 9px;
+}
+
+/* --- Main Visual Viewport --- */
+.arch-frame-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.6;
+  background-color: #14171c;
+  overflow: hidden;
+  border: 1px solid rgba(13, 15, 18, 0.12);
+}
+
+.arch-reticle {
+  position: absolute;
+  z-index: 6;
+  font-family: monospace;
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(247, 242, 226, 0.85);
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.arch-reticle.tl { top: 12px; left: 14px; }
+.arch-reticle.tr { top: 12px; right: 14px; }
+.arch-reticle.bl { bottom: 12px; left: 14px; }
+.arch-reticle.br { bottom: 12px; right: 14px; }
+
+.arch-elevation-ruler {
+  position: absolute;
+  top: 38px;
+  bottom: 68px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+  border-right: 1px solid rgba(247, 242, 226, 0.35);
+  padding-right: 6px;
+}
+
+.arch-elevation-ruler span {
+  font-family: monospace;
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  color: rgba(247, 242, 226, 0.72);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.arch-plate-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-plate-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.arch-plate-img,
+.arch-plate-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1.045);
+  transition: transform 5.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.arch-plate-slide.is-active .arch-plate-img {
+  transform: scale(1);
+}
+
+.arch-plate-video {
+  transform: none;
+}
+
+/* Bottom Caption Bar inside Image */
+.arch-plate-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 4;
+  padding: 36px 28px 14px 28px;
+  background: linear-gradient(to top, rgba(10, 12, 15, 0.84) 0%, rgba(10, 12, 15, 0.38) 58%, transparent 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.arch-caption-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.arch-caption-index {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--colors--theme-orange);
+  margin-top: 2px;
+}
+
+.arch-caption-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f7f2e2;
+  margin: 0 0 2px 0;
+}
+
+.arch-caption-sub {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: rgba(247, 242, 226, 0.76);
+  margin: 0;
+}
+
+/* --- Interactive 3-Discipline Architectural Selector --- */
+.arch-discipline-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(13, 15, 18, 0.12);
+  margin-top: 10px;
+}
+
+.arch-discipline-tab {
+  position: relative;
+  text-align: left;
+  padding: 12px 14px 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid rgba(13, 15, 18, 0.1);
+  background: transparent;
+  transition: background-color 0.25s ease;
+}
+
+.arch-discipline-tab:last-child {
+  border-right: none;
+}
+
+.arch-discipline-tab:hover {
+  background-color: rgba(13, 15, 18, 0.03);
+}
+
+.arch-discipline-tab.active {
+  background-color: rgba(13, 15, 18, 0.045);
+}
+
+/* Animated Progress Hairline at Top of Active Tab */
+.arch-tab-progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--colors--theme-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.arch-tab-progress.active {
+  animation: archTabFill 5.5s linear forwards;
+}
+
+.arch-tab-progress.active.paused {
+  animation-play-state: paused;
+}
+
+@keyframes archTabFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.arch-tab-num {
+  font-family: monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: rgba(13, 15, 18, 0.42);
+  transition: color 0.25s ease;
+}
+
+.arch-discipline-tab.active .arch-tab-num {
+  color: #8a6d00;
+}
+
+.arch-tab-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: rgba(13, 15, 18, 0.68);
+  transition: color 0.25s ease;
+}
+
+.arch-discipline-tab.active .arch-tab-title,
+.arch-discipline-tab:hover .arch-tab-title {
+  color: #0d0f12;
+}
+
+.arch-tab-meta {
+  font-size: 11px;
+  color: rgba(13, 15, 18, 0.5);
+}
+
+/* --- Subtle Architectural Entrance Keyframes --- */
+@keyframes archFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes archFadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+@media (max-width: 1120px) {
+  .arch-hero-section {
+    min-height: auto;
+    padding-top: 108px;
+    padding-bottom: 56px;
+  }
+
+  .arch-hero-main {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .arch-hero-editorial {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(13, 15, 18, 0.12);
+    padding-bottom: 28px;
+  }
+
+  .arch-hero-lead {
+    max-width: 640px;
+  }
+}
+
+@media (max-width: 768px) {
+  .arch-hero-container {
+    padding: 0 20px;
+  }
+
+  .arch-hero-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .arch-topbar-disciplines {
+    display: none;
+  }
+
+  .arch-hero-title {
+    font-size: clamp(32px, 8.8vw, 44px);
+  }
+
+  .arch-frame-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .arch-elevation-ruler {
+    display: none;
+  }
+
+  .arch-plate-caption {
+    padding: 28px 16px 12px 16px;
+  }
+
+  .arch-discipline-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-discipline-tab {
+    border-right: none;
+    border-bottom: 1px solid rgba(13, 15, 18, 0.08);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 11px 10px;
+  }
+
+  .arch-discipline-tab:last-child {
+    border-bottom: none;
+  }
+
+  .arch-tab-title {
+    flex: 1;
+    margin-left: 10px;
+  }
+
+  .arch-specs-bar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .arch-spec-cell {
+    border-left: 2px solid var(--colors--theme-orange);
+    padding-left: 12px;
+  }
+
+  .arch-spec-cell:first-child {
+    border-left: 2px solid var(--colors--theme-orange);
+    padding-left: 12px;
+  }
+}
+
+@media (max-width: 479px) {
+  .arch-hero-section {
+    padding-top: 86px;
+    padding-bottom: 44px;
+  }
+
+  .arch-hero-container {
+    padding: 0 16px;
+  }
+
+  .arch-hero-actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .arch-btn-primary,
+  .arch-btn-secondary {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .arch-frame-sheet {
+    padding: 8px;
+  }
+
+  .arch-frame-scale {
+    display: none;
+  }
+}

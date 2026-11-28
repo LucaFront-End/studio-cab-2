@@ -217,7 +217,7 @@ export default function CTAConfigurator({ source = 'Inicio' }) {
                   <div className="cta-sig-title">Cliente Proponente</div>
                 </div>
                 <div className="cta-sig-line">
-                  <div className="cta-sig-name">Studio CAB Modernas</div>
+                  <div className="cta-sig-name">Grupo CAB Studio</div>
                   <div className="cta-sig-title">Director Técnico / CDMX</div>
                 </div>
               </div>

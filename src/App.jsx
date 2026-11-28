@@ -8,6 +8,7 @@ import WhatsAppButton from './components/WhatsAppButton';
 import CartDrawer from './components/CartDrawer';
 
 import HomePage from './pages/HomePage';
+import PropuestaPage from './pages/PropuestaPage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -45,6 +46,7 @@ function App() {
         <PageTransition>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/propuesta" element={<PropuestaPage />} />
             <Route path="/nosotros" element={<AboutPage />} />
             <Route path="/servicios" element={<ServicesPage />} />
             <Route path="/servicios/:id" element={<ServiceDetailPage />} />
