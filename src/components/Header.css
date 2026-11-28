@@ -26,6 +26,65 @@
   box-shadow: 0 10px 30px color-mix(in srgb, var(--colors--theme-black) 2%, transparent);
 }
 
+/* Transparent architectural overlay state (used on full-bleed /propuesta hero) */
+.header-technical.header-over-dark {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: 1px solid rgba(247, 242, 226, 0.14);
+  padding: 18px 0;
+}
+
+.header-technical.header-over-dark .header-logo-image {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+.header-technical.header-over-dark .header-nav-link {
+  color: rgba(247, 242, 226, 0.88);
+}
+
+.header-technical.header-over-dark .header-nav-link:hover,
+.header-technical.header-over-dark .header-nav-link.active {
+  color: #ffffff;
+}
+
+.header-technical.header-over-dark .header-cart-btn {
+  border-color: rgba(247, 242, 226, 0.22);
+  color: #f7f2e2;
+}
+
+.header-technical.header-over-dark .header-cart-btn:hover {
+  border-color: var(--colors--theme-orange);
+  color: var(--colors--theme-orange);
+}
+
+.header-technical.header-over-dark .header-cta-btn {
+  border-color: rgba(247, 242, 226, 0.28);
+  color: #f7f2e2;
+}
+
+.header-technical.header-over-dark .header-cta-btn .cta-btn-coord {
+  color: rgba(247, 242, 226, 0.5);
+}
+
+.header-technical.header-over-dark .header-cta-btn:hover {
+  border-color: var(--colors--theme-orange);
+  color: #0d0f12;
+}
+
+.header-technical.header-over-dark .header-cta-btn:hover .cta-btn-coord {
+  color: rgba(13, 15, 18, 0.65);
+}
+
+.header-technical.header-over-dark .header-burger-btn {
+  border-color: rgba(247, 242, 226, 0.22);
+}
+
+.header-technical.header-over-dark .burger-line {
+  background-color: #f7f2e2;
+}
+
 .header-nav-container {
   display: flex;
   justify-content: space-between;
