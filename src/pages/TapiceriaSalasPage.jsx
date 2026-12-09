@@ -105,10 +105,46 @@ const DEPTH_OPTIONS = [
   },
 ];
 
-const SLIDER_HOTSPOTS = [
-  { id: 1, x: 34, y: 63, text: 'Cojinería HR 35 kg/m³ que mantiene volumen sin hundirse.' },
-  { id: 2, x: 74, y: 58, text: 'Tapicería Bouclé / Lino antimanchas con doble pespunte.' },
-  { id: 3, x: 54, y: 76, text: 'Patas y bastidor de madera sólida restaurados en taller.' },
+const BA_PROJECTS = [
+  {
+    id: 'condesa',
+    num: '01',
+    title: 'Sala & Butacas Condesa',
+    fabric: 'Lino Arena Antimanchas',
+    time: '12 días',
+    before: '/before-after/before-condesa.webp',
+    after: '/projects/condesa_after.png',
+    hotspots: [
+      { id: 1, x: 74, y: 60, text: 'Sofá reconstruido con espuma HR 35 kg/m³ y lino antimanchas.' },
+      { id: 2, x: 34, y: 66, text: 'Par de butacas retapizadas en bouclé con madera restaurada.' },
+    ],
+  },
+  {
+    id: 'residencial',
+    num: '02',
+    title: 'Sala Lounge & Sillones Curvos',
+    fabric: 'Bouclé Marfil Alta Densidad',
+    time: '14 días',
+    before: '/before-after/before-residencial.webp',
+    after: '/interiorismo_residencial.png',
+    hotspots: [
+      { id: 1, x: 72, y: 66, text: 'Tapicería bouclé marfil con volumen escultórico y pespunte oculto.' },
+      { id: 2, x: 20, y: 74, text: 'Sillones curvos con espuma suave envolvente de alta recuperación.' },
+    ],
+  },
+  {
+    id: 'velvet-sofa',
+    num: '03',
+    title: 'Sofá Clásico 3 Plazas',
+    fabric: 'Terciopelo Bosque Pet-Friendly',
+    time: '10 días',
+    before: '/before-after/before-sofa-velvet.webp',
+    after: '/before-after/after-sofa-velvet.webp',
+    hotspots: [
+      { id: 1, x: 50, y: 54, text: 'Capitoné y costuras reforzadas en terciopelo Pet-Friendly +80k ciclos.' },
+      { id: 2, x: 32, y: 62, text: 'Cojines de asiento nuevos en espuma HR firme sin hundimientos.' },
+    ],
+  },
 ];
 
 export default function TapiceriaSalasPage() {
@@ -134,8 +170,10 @@ export default function TapiceriaSalasPage() {
   // Before / After Interactive Slider
   const sliderFrameRef = useRef(null);
   const isDraggingSliderRef = useRef(false);
+  const [activeBaIdx, setActiveBaIdx] = useState(0);
   const [sliderPct, setSliderPct] = useState(50);
   const [activeHotspot, setActiveHotspot] = useState(null);
+  const activeBa = BA_PROJECTS[activeBaIdx];
 
   // Floating Sticky Bottom Sales Bar visibility
   const [showFloatingBar, setShowFloatingBar] = useState(false);
@@ -457,58 +495,83 @@ export default function TapiceriaSalasPage() {
             </div>
           </div>
 
-          {/* Interactive Before / After Sala Slider */}
+          {/* Interactive 3-Option Before / After Sala Slider */}
           <div className="ts-ba-block">
             <div className="ts-section-header">
-              <span className="ts-eyebrow">TRANSFORMACIÓN REAL</span>
+              <span className="ts-eyebrow">RESULTADOS REALES</span>
               <h2 className="ts-section-title">
-                Del trazo técnico al <em>estreno en casa</em>
+                Antes y <em>después</em>
                 <span className="ts-gold-dot">.</span>
               </h2>
               <p className="ts-section-sub">
-                Desliza para comparar el diagnóstico estructural previo contra el acabado final
-                confeccionado en nuestro taller.
+                Elige un proyecto y desliza para comparar el desgaste original contra la
+                restauración confeccionada en nuestro taller.
               </p>
+            </div>
+
+            {/* 3 Project Option Tabs (Velvet Style) */}
+            <div className="ts-ba-tabs" role="tablist" aria-label="Proyectos de antes y después">
+              {BA_PROJECTS.map((proj, idx) => (
+                <button
+                  key={proj.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeBaIdx === idx}
+                  className={`ts-ba-tab ${activeBaIdx === idx ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setActiveBaIdx(idx);
+                    setSliderPct(50);
+                    setActiveHotspot(null);
+                  }}
+                >
+                  <span className="ts-ba-tab-num">{proj.num}</span>
+                  <span>{proj.title}</span>
+                </button>
+              ))}
+            </div>
+
+            {/* Hidden image preload cache for instant tab switching */}
+            <div style={{ display: 'none' }} aria-hidden="true">
+              {BA_PROJECTS.map((proj) => (
+                <span key={proj.id}>
+                  <img src={proj.before} alt="" />
+                  <img src={proj.after} alt="" />
+                </span>
+              ))}
             </div>
 
             <div
               className="ts-ba-frame"
               ref={sliderFrameRef}
-              onMouseDown={(e) => {
+              onPointerDown={(e) => {
                 isDraggingSliderRef.current = true;
+                e.currentTarget.setPointerCapture?.(e.pointerId);
                 updateSliderFromClientX(e.clientX);
               }}
-              onMouseMove={(e) => {
+              onPointerMove={(e) => {
                 if (isDraggingSliderRef.current) {
                   updateSliderFromClientX(e.clientX);
                 }
               }}
-              onMouseUp={() => { isDraggingSliderRef.current = false; }}
-              onMouseLeave={() => { isDraggingSliderRef.current = false; }}
-              onTouchStart={(e) => {
-                if (e.touches?.[0]) {
-                  isDraggingSliderRef.current = true;
-                  updateSliderFromClientX(e.touches[0].clientX);
-                }
-              }}
-              onTouchMove={(e) => {
-                if (e.touches?.[0]) {
-                  updateSliderFromClientX(e.touches[0].clientX);
-                }
-              }}
-              onTouchEnd={() => { isDraggingSliderRef.current = false; }}
+              onPointerUp={() => { isDraggingSliderRef.current = false; }}
+              onPointerCancel={() => { isDraggingSliderRef.current = false; }}
             >
               {/* AFTER Layer */}
               <img
-                src="/projects/condesa_after.png"
-                alt="Sala renovada por Grupo CAB Studio con textiles antimanchas y espuma HR"
+                src={activeBa.after}
+                alt={`${activeBa.title} — después de tapicería por Grupo CAB Studio`}
                 className="ts-ba-img"
                 draggable="false"
               />
-              <span className="ts-ba-badge right">Sala Renovada CAB</span>
+              <span
+                className="ts-ba-badge right"
+                style={{ opacity: sliderPct < 86 ? 1 : 0 }}
+              >
+                Después
+              </span>
 
               {/* Hotspots visible on After side */}
-              {SLIDER_HOTSPOTS.map((spot) => {
+              {activeBa.hotspots.map((spot) => {
                 const isRevealed = spot.x > sliderPct;
                 const isActive = activeHotspot === spot.id;
                 return (
@@ -517,6 +580,7 @@ export default function TapiceriaSalasPage() {
                     type="button"
                     className={`ts-hotspot ${isRevealed ? 'is-revealed' : ''} ${isActive ? 'is-open' : ''}`}
                     style={{ left: `${spot.x}%`, top: `${spot.y}%` }}
+                    onPointerDown={(e) => e.stopPropagation()}
                     onClick={(e) => {
                       e.stopPropagation();
                       setActiveHotspot(isActive ? null : spot.id);
@@ -535,12 +599,17 @@ export default function TapiceriaSalasPage() {
                 style={{ clipPath: `inset(0 ${100 - sliderPct}% 0 0)` }}
               >
                 <img
-                  src="/projects/condesa_before.png"
-                  alt="Diagnóstico estructural y plano CAD de sala"
+                  src={activeBa.before}
+                  alt={`${activeBa.title} — antes de restauración`}
                   className="ts-ba-img"
                   draggable="false"
                 />
-                <span className="ts-ba-badge left">Diagnóstico &amp; Trazo</span>
+                <span
+                  className="ts-ba-badge left"
+                  style={{ opacity: sliderPct > 14 ? 1 : 0 }}
+                >
+                  Antes
+                </span>
               </div>
 
               {/* Divider Handle */}
@@ -548,6 +617,28 @@ export default function TapiceriaSalasPage() {
                 <div className="ts-ba-handle" aria-hidden="true">
                   <span>‹ ›</span>
                 </div>
+              </div>
+            </div>
+
+            {/* Drag Hint & 3-Column Spec Bar */}
+            <div className="ts-ba-drag-hint">
+              <span>‹</span>
+              <span>Arrastra para comparar</span>
+              <span>›</span>
+            </div>
+
+            <div className="ts-ba-details">
+              <div className="ts-ba-detail">
+                <span className="ts-ba-detail-label">Proyecto</span>
+                <strong className="ts-ba-detail-value">{activeBa.title}</strong>
+              </div>
+              <div className="ts-ba-detail">
+                <span className="ts-ba-detail-label">Tela</span>
+                <strong className="ts-ba-detail-value">{activeBa.fabric}</strong>
+              </div>
+              <div className="ts-ba-detail">
+                <span className="ts-ba-detail-label">Tiempo</span>
+                <strong className="ts-ba-detail-value">{activeBa.time}</strong>
               </div>
             </div>
           </div>
