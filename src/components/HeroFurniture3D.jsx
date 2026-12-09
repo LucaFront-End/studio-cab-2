@@ -5,7 +5,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import './HeroFurniture3D.css';
 
 
-export default function HeroFurniture3D({ scrollProgress = 0 }) {
+export default function HeroFurniture3D() {
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const [loading, setLoading] = useState(true);

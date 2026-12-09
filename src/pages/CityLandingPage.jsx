@@ -33,7 +33,7 @@ export default function CityLandingPage() {
   const data = landing ? (landing.data || landing) : null;
 
   const title = data?.tituloPgina || data?.title || formatSlugToTitle(slug);
-  const excerpt = data?.excerptPgina || data?.fraseCorta || 'Carpintería fina, interiorismo y muebles sobre diseño para espacios comerciales y residenciales.';
+  const excerpt = data?.excerptPgina || data?.fraseCorta || 'Arquitectura, diseño de interiores y muebles sobre diseño para espacios residenciales y comerciales en CDMX.';
   const seoTitle = data?.tituloSeo || `${title} | Grupo CAB Studio`;
   const seoDesc = data?.metadescripcinSeo || excerpt;
 

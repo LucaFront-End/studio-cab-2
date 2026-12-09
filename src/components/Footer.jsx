@@ -1,10 +1,7 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
-  const location = useLocation();
-  const isPropuesta = location.pathname.startsWith('/propuesta');
-
   return (
     <footer className="footer-section">
       <div className="footer-blueprint-grid" />
@@ -12,7 +9,7 @@ export default function Footer() {
         <div className="footer-top-grid">
           {/* Col 1: Brand Info */}
           <div className="footer-brand-col">
-            <Link to={isPropuesta ? '/propuesta' : '/'} className="footer-logo-wrapper">
+            <Link to="/" className="footer-logo-wrapper">
               <img
                 src="/logo-cab.png"
                 alt="Grupo CAB Studio"
@@ -20,9 +17,7 @@ export default function Footer() {
               />
             </Link>
             <p className="footer-brand-desc">
-              {isPropuesta
-                ? 'Estudio de arquitectura, diseño de interiores y muebles sobre diseño. Proyectamos y manufacturamos espacios integrales desde nuestro propio taller en la Ciudad de México.'
-                : 'Espacios comerciales y residencias premium que integran arquitectura interior de alto nivel y carpintería fina manufacturada en nuestro propio taller en la Ciudad de México.'}
+              Estudio de arquitectura, diseño de interiores y muebles sobre diseño. Proyectamos y manufacturamos espacios integrales desde nuestro propio taller en la Ciudad de México.
             </p>
             <div className="footer-coord-badge">
               <span className="coord-dot"></span>

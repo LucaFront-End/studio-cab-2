@@ -1,558 +1,486 @@
 /* ============================================
-   HERO SECTION
+   MINIMALIST IMMERSIVE ARCHITECTURAL HERO
+   Full-Viewport WebGL CAD-to-Matter Stage
    ============================================ */
-.home-hero-section {
+
+.wow-hero {
   position: relative;
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: visible;
-  padding-top: clamp(88px, 10vh, 102px);
-  padding-bottom: clamp(14px, 1.8vh, 22px);
-  /* Warm architectural studio gradient: seamlessly blending from #F7F2E2 through #E8E0CD to #F7F2E2 */
-  background: 
-    radial-gradient(ellipse 85% 60% at 50% 46%, #E8E0CD 0%, #EFE8DA 48%, transparent 84%),
-    linear-gradient(180deg, var(--colors--theme-white) 0%, #EFE8DA 20%, #ECE4D1 45%, #EFE8DA 70%, var(--colors--theme-white) 92%, var(--colors--theme-white) 100%);
+  height: 100svh;
+  min-height: 640px;
+  max-height: 1120px;
+  background-color: #0b0d10;
+  color: #f7f2e2;
+  overflow: hidden;
+  user-select: none;
 }
 
-.hero-sticky-container {
-  max-width: 1280px;
-  width: 100%;
-  height: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: visible;
-}
-
-/* Background blueprint grid pattern */
-.hero-blueprint-grid {
+.wow-hero-fallback {
   position: absolute;
   inset: 0;
-  background-image: 
-    linear-gradient(color-mix(in srgb, var(--colors--theme-black) 2%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--colors--theme-black) 2%, transparent) 1px, transparent 1px);
-  background-size: 30px 30px;
+  background-size: cover;
   background-position: center;
-  pointer-events: none;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.wow-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
   z-index: 1;
 }
 
-.home-hero-wrapper {
-  flex-flow: column;
-  display: flex;
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  justify-content: space-between;
-  overflow: visible;
-}
-
-/* Technical frame indicators */
-.hero-video-cross {
+/* Subtle directional architectural shadow gradient so typography floats effortlessly */
+.wow-hero-vignette {
   position: absolute;
-  font-family: monospace;
-  font-size: 16px;
-  line-height: 1;
-  color: var(--colors--theme-orange);
-  z-index: 10;
-  pointer-events: none;
-}
-.hero-video-cross.top-left     { top: 12px; left: 16px; }
-.hero-video-cross.top-right    { top: 12px; right: 16px; }
-.hero-video-cross.bottom-left  { bottom: 12px; left: 16px; }
-.hero-video-cross.bottom-right { bottom: 12px; right: 16px; }
-
-.hero-video-label {
-  position: absolute;
-  font-family: monospace;
-  font-size: 8px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
-  z-index: 10;
-  pointer-events: none;
-  letter-spacing: 0.1em;
-}
-.hero-video-label.top-left     { top: 14px; left: 36px; }
-.hero-video-label.bottom-right { bottom: 14px; right: 36px; }
-
-/* ============================================
-   EYEBROW TEXT
-   ============================================ */
-.hero-top-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--colors--theme-orange);
-  text-align: center;
-  margin-top: clamp(2px, 0.4vh, 6px);
-  margin-bottom: clamp(4px, 0.8vh, 8px);
-  text-transform: uppercase;
-  opacity: 0;
-  transform: translate3d(0, -8px, 0);
-  transition: opacity 1s cubic-bezier(0.25, 1, 0.5, 1) 0.15s, transform 1s cubic-bezier(0.25, 1, 0.5, 1) 0.15s;
-  will-change: opacity, transform;
-}
-
-.hero-top-eyebrow.animate-in {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-
-/* ============================================
-   HERO TITLE
-   ============================================ */
-.hero-title-wrapper {
-  margin-bottom: clamp(2px, 0.6vh, 8px);
-  position: relative;
-  overflow: visible;
-  z-index: 4;
-  will-change: transform;
-}
-
-.home-hero-title-block {
-  background-color: transparent;
-  color: var(--colors--theme-black);
-  mix-blend-mode: normal;
-  justify-content: center;
-  align-items: flex-end;
-  display: flex;
-  position: relative;
+  inset: 0;
   z-index: 2;
-  padding-bottom: 2px;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 10, 13, 0.62) 0%, rgba(8, 10, 13, 0.14) 26%, rgba(8, 10, 13, 0.24) 58%, rgba(8, 10, 13, 0.84) 100%),
+    radial-gradient(circle at 22% 54%, rgba(8, 10, 13, 0.56) 0%, rgba(8, 10, 13, 0.0) 64%);
 }
 
-.hero-title-char-outer {
-  font-size: clamp(38px, 5.2vw, 70px);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.015em;
-  margin: 0;
-  display: inline-block;
-  transform: translate3d(0, 100%, 0);
-  opacity: 0;
-  transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.8s ease;
-  will-change: transform, opacity;
-  overflow: visible;
-}
-
-.hero-title-char-inner {
-  display: inline-block;
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), color 0.4s ease, -webkit-text-stroke-color 0.4s ease, text-shadow 0.4s ease;
-  will-change: transform;
-}
-
-.hero-title-char-outer.text-outline .hero-title-char-inner {
-  color: transparent;
-  -webkit-text-stroke: 2px var(--colors--theme-black);
-}
-
-.hero-title-char-outer.text-orange .hero-title-char-inner {
-  color: var(--colors--theme-orange);
-}
-
-/* Floating interactive hover state */
-.hero-title-char-outer:hover .hero-title-char-inner {
-  transform: translateY(-8px) scale(1.04) rotate(2deg);
-  color: var(--colors--theme-orange);
-  -webkit-text-stroke-color: var(--colors--theme-orange);
-  text-shadow: 0 10px 25px rgba(255, 135, 25, 0.2);
-}
-
-/* Space character width */
-.hero-title-char-outer.item-space {
-  width: 0.25em;
-}
-
-.hero-title-char-outer.animate-in {
-  transform: translate3d(0, 0%, 0);
-  opacity: 1;
-}
-
-/* ============================================
-   HERO 3D LIVING ROOM STAGE
-   ============================================ */
-.hero-banner-outer-block {
-  overflow: visible;
+/* --- Spatial Content Grid --- */
+.wow-hero-overlay {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  margin-top: 0;
-  margin-bottom: clamp(6px, 1.2vh, 14px);
-  position: relative;
-  z-index: 2;
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.2s, transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 96px 40px 0 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.hero-banner-outer-block.animate-in {
+/* --- Top Whisper Row --- */
+.wow-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.9s ease 0.35s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.35s;
+}
+
+.wow-hero.is-entered .wow-top-row {
   opacity: 1;
   transform: translateY(0);
 }
 
-.hero-3d-living-room-stage {
-  position: relative;
-  width: 100%;
-  /* Generous stage height: models look grand, airy, and prominent */
-  height: clamp(350px, 47vh, 500px);
-  border: none;
-  background: transparent;
-  overflow: visible;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.wow-location-tag {
+  margin: 0;
+  max-width: 72%;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 226, 0.72);
 }
 
-/* Subtle, Luxury Living Room Assembly HUD */
-.hero-living-room-hud {
-  position: absolute;
-  bottom: 4px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
+.wow-cad-pill {
+  flex-shrink: 0;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(255, 255, 255, 0.90);
+  gap: 9px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(247, 242, 226, 0.24);
+  background: rgba(11, 13, 16, 0.36);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  padding: 5px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-  pointer-events: none;
-  z-index: 10;
-  transition: all 0.3s ease;
-}
-
-.hero-hud-step-badge {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: monospace;
-  font-size: 9px;
+  color: #f7f2e2;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.10em;
-  color: var(--colors--theme-black);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  white-space: nowrap;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-hud-dot {
+.wow-cad-pill:hover {
+  border-color: var(--colors--theme-orange);
+  background: rgba(11, 13, 16, 0.65);
+}
+
+.wow-cad-pill.is-active {
+  background: var(--colors--theme-orange);
+  border-color: var(--colors--theme-orange);
+  color: #0d0f12;
+}
+
+.wow-cad-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background-color: var(--colors--theme-orange);
-  animation: pulse-orange 1.8s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--colors--theme-orange);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-@keyframes pulse-orange {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.85); }
+.wow-cad-pill.is-active .wow-cad-dot {
+  background-color: #0d0f12;
+  box-shadow: none;
 }
 
-.hero-hud-dots {
+/* --- Sculptural Editorial Centerpiece --- */
+.wow-center-editorial {
   display: flex;
-  align-items: center;
-  gap: 6px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  max-width: 820px;
+  margin: auto 0;
+  padding: 12px 0 20px 0;
 }
 
-.hero-dot-indicator {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+.wow-headline {
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(40px, 5.4vw, 84px);
+  font-weight: 300;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: #f7f2e2;
+  margin-bottom: clamp(18px, 2.4vh, 28px);
 }
 
-.hero-dot-indicator.active {
-  background: var(--colors--theme-orange);
-  transform: scale(1.2);
+.wow-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.06em;
 }
 
-/* ============================================
-   HERO CONTENT BLOCK
-   ============================================ */
-.hero-content-block {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  grid-column-gap: clamp(24px, 3.8vw, 48px);
-  grid-row-gap: 12px;
-  align-items: start;
-  width: 100%;
-  margin-top: clamp(6px, 1.2vh, 16px);
-  margin-bottom: clamp(6px, 1.2vh, 14px);
+.wow-line-inner {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0);
   opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.35s, transform 1.2s cubic-bezier(0.25, 1, 0.5, 1) 0.35s;
+  transition:
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.9s ease;
 }
 
-.hero-content-block.animate-in {
+.wow-line-inner.d-1 { transition-delay: 0.18s; }
+.wow-line-inner.d-2 { transition-delay: 0.30s; }
+.wow-line-inner.d-3 { transition-delay: 0.42s; }
+
+.wow-hero.is-entered .wow-line-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.wow-serif-italic {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.13em;
+  letter-spacing: -0.01em;
+  color: #fffdf7;
+}
+
+.wow-gold-dot {
+  color: var(--colors--theme-orange);
+}
+
+.wow-manifesto {
+  font-size: clamp(14.5px, 1.12vw, 17px);
+  font-weight: 400;
+  line-height: 1.62;
+  color: rgba(247, 242, 226, 0.78);
+  max-width: 520px;
+  margin-bottom: clamp(22px, 3.2vh, 34px);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.95s ease 0.58s, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.58s;
+}
+
+.wow-hero.is-entered .wow-manifesto {
   opacity: 1;
   transform: translateY(0);
 }
 
-.hero-content-left-block {
+/* --- Minimalist Luxury Actions --- */
+.wow-actions {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.95s ease 0.7s, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.7s;
 }
 
-.hero-content-left-block h2 {
-  font-size: clamp(20px, 2vw, 28px);
-  font-weight: 500;
-  line-height: 1.26;
-  letter-spacing: -0.015em;
-  color: var(--colors--theme-black);
-  margin: 0;
+.wow-hero.is-entered .wow-actions {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.hero-content-right-block {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-start;
-}
-
-.button-top-text {
-  font-size: clamp(13px, 1vw, 15px);
-  line-height: 1.48;
-  color: var(--colors--theme-gray);
-  margin-top: 0;
-  margin-bottom: clamp(8px, 1.2vh, 14px);
-}
-
-/* Technical rectangular CTA button styling for the Hero */
-.hero-cta-btn {
-  position: relative;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--colors--theme-black);
-  background: transparent;
-  border: 1px solid var(--color-border);
-  padding: 12px 22px;
-  border-radius: 6px;
-  text-decoration: none;
+.wow-cta-primary {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  gap: 12px;
+  padding: 15px 28px;
+  background-color: #f7f2e2;
+  color: #0d0f12;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  border-radius: 999px;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-cta-btn .cta-btn-coord {
-  font-family: monospace;
-  font-size: 8px;
-  color: color-mix(in srgb, var(--colors--theme-black) 35%, transparent);
-  font-weight: 600;
+.wow-cta-primary svg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.hero-cta-btn:hover {
-  border-color: var(--colors--theme-orange);
-  color: var(--colors--theme-orange);
-  background: rgba(255, 135, 25, 0.02);
+.wow-cta-primary:hover {
+  background-color: var(--colors--theme-orange);
+  color: #0d0f12;
   transform: translateY(-2px);
 }
 
-.hero-cta-btn:hover .cta-btn-coord {
-  color: var(--colors--theme-orange);
+.wow-cta-primary:hover svg {
+  transform: translate(2px, -2px);
 }
 
-/* technical hover corner crosshairs */
-.hero-cta-btn .corner-cross {
+.wow-cta-ghost {
+  position: relative;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 226, 0.88);
+  padding: 6px 0;
+  transition: color 0.3s ease;
+}
+
+.wow-cta-ghost::after {
+  content: '';
   position: absolute;
-  font-family: monospace;
-  font-size: 12px;
-  line-height: 1;
-  color: var(--colors--theme-orange);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.hero-cta-btn .corner-cross.top-left     { top: -6px; left: -3px; }
-.hero-cta-btn .corner-cross.top-right    { top: -6px; right: -3px; }
-.hero-cta-btn .corner-cross.bottom-left  { bottom: -6px; left: -3px; }
-.hero-cta-btn .corner-cross.bottom-right { bottom: -6px; right: -3px; }
-
-.hero-cta-btn:hover .corner-cross {
-  opacity: 1;
-}
-
-/* ============================================
-   HERO LOADER
-   ============================================ */
-.hero-loader {
-  z-index: 9999;
-  background-color: var(--colors--theme-black);
+  left: 0;
+  bottom: 0;
   width: 100%;
-  height: 100%;
-  position: fixed;
-  inset: 0%;
-  opacity: 1;
-  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-  pointer-events: none;
+  height: 1px;
+  background-color: rgba(247, 242, 226, 0.38);
+  transition: background-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: left center;
 }
 
-.hero-loader.fade-out {
+.wow-cta-ghost:hover {
+  color: #ffffff;
+}
+
+.wow-cta-ghost:hover::after {
+  background-color: var(--colors--theme-orange);
+}
+
+/* --- Bottom 3-Discipline Architectural Dock --- */
+.wow-bottom-dock {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid rgba(247, 242, 226, 0.18);
   opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 1s ease 0.78s, transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.78s;
+}
+
+.wow-hero.is-entered .wow-bottom-dock {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.wow-dock-item {
+  position: relative;
+  text-align: left;
+  padding: clamp(16px, 2.2vh, 24px) 24px clamp(18px, 2.4vh, 26px) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: rgba(247, 242, 226, 0.52);
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+.wow-dock-item + .wow-dock-item {
+  padding-left: 28px;
+  border-left: 1px solid rgba(247, 242, 226, 0.12);
+}
+
+.wow-dock-item:hover,
+.wow-dock-item.is-active {
+  color: #f7f2e2;
+}
+
+/* Razor-thin gold progress hairline */
+.wow-dock-line {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background-color: var(--colors--theme-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.wow-dock-line.is-active {
+  animation: wowDockProgress 6.5s linear forwards;
+}
+
+.wow-dock-line.is-active.is-paused {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@keyframes wowDockProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.wow-dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 2px;
+}
+
+.wow-dock-num {
+  font-family: monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: rgba(247, 242, 226, 0.48);
+  transition: color 0.3s ease;
+}
+
+.wow-dock-item.is-active .wow-dock-num {
+  color: var(--colors--theme-orange);
+}
+
+.wow-dock-loc {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(247, 242, 226, 0.42);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wow-dock-item.is-active .wow-dock-loc,
+.wow-dock-item:hover .wow-dock-loc {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.wow-dock-title {
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.wow-dock-sub {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(247, 242, 226, 0.56);
+  transition: color 0.3s ease;
+}
+
+.wow-dock-item.is-active .wow-dock-sub {
+  color: rgba(247, 242, 226, 0.78);
 }
 
 /* ============================================
-   RESPONSIVE MEDIA QUERIES
+   RESPONSIVE ADAPTATION
    ============================================ */
-@media screen and (max-width: 991px) {
-  .home-hero-section {
-    padding-top: clamp(86px, 10vh, 100px);
-    padding-bottom: 30px;
+
+@media (max-width: 991px) {
+  .wow-hero {
     height: auto;
-    min-height: 100vh;
+    min-height: 100svh;
+    max-height: none;
   }
 
-  .hero-top-eyebrow {
-    font-size: 11px;
-    margin-bottom: 10px;
+  .wow-hero-overlay {
+    min-height: 100svh;
+    padding: 88px 24px 0 24px;
   }
 
-  .hero-title-wrapper {
-    margin-bottom: 16px;
-  }
-
-  .home-hero-title-block {
-    justify-content: center;
-    align-items: flex-end;
-    padding-bottom: 4px;
-  }
-
-  .hero-title-char-outer {
-    font-size: clamp(38px, 7vw, 64px);
-  }
-
-  .hero-banner-outer-block {
-    margin-bottom: 20px;
-  }
-
-  .hero-3d-living-room-stage {
-    height: clamp(300px, 42vh, 420px);
-  }
-
-  .hero-content-block {
-    grid-column-gap: 20px;
-    grid-row-gap: 16px;
-    grid-template-columns: 1fr;
-  }
-
-  .hero-content-left-block h2 {
-    font-size: 26px;
-  }
-
-  .button-top-text {
-    margin-bottom: 18px;
-    font-size: 15px;
+  .wow-dock-loc {
+    display: none;
   }
 }
 
-@media screen and (max-width: 767px) {
-  .home-hero-section {
-    padding-top: 86px;
-    padding-bottom: 36px;
-    min-height: auto;
-    height: auto;
+@media (max-width: 768px) {
+  .wow-top-row {
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
-  .hero-banner-outer-block {
-    margin-bottom: 16px;
+  .wow-location-tag {
+    max-width: 100%;
+    font-size: 9px;
+    letter-spacing: 0.2em;
   }
 
-  .hero-3d-living-room-stage {
-    height: clamp(260px, 38vh, 340px);
+  .wow-center-editorial {
+    padding: 28px 0;
+  }
+
+  .wow-headline {
+    font-size: clamp(36px, 10.2vw, 52px);
+    line-height: 1.02;
+  }
+
+  .wow-actions {
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .wow-bottom-dock {
+    grid-template-columns: 1fr;
+  }
+
+  .wow-dock-item {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(247, 242, 226, 0.1);
+  }
+
+  .wow-dock-item + .wow-dock-item {
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .wow-dock-item:last-child {
+    border-bottom: none;
+    padding-bottom: 20px;
+  }
+
+  .wow-dock-sub {
+    display: none;
+  }
+}
+
+@media (max-width: 479px) {
+  .wow-hero-overlay {
+    padding: 82px 18px 0 18px;
+  }
+
+  .wow-cta-primary {
     width: 100%;
-  }
-
-  .hero-living-room-hud {
-    padding: 4px 12px;
-    gap: 8px;
-    bottom: 4px;
-    max-width: 96%;
-  }
-
-  .hero-content-block {
-    grid-template-columns: 1fr;
-    grid-row-gap: 12px;
-    margin-top: 10px;
-    margin-bottom: 10px;
-  }
-
-  .hero-content-left-block h2 {
-    font-size: clamp(18px, 5vw, 24px);
-    line-height: 1.3;
-  }
-
-  .button-top-text {
-    margin-bottom: 14px;
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .hero-top-eyebrow {
-    font-size: 11px;
-    margin-bottom: 8px;
-  }
-
-  .hero-title-wrapper {
-    margin-bottom: 10px;
-  }
-
-  .hero-title-char-outer {
-    font-size: clamp(36px, 10vw, 54px);
-  }
-}
-
-@media screen and (max-width: 479px) {
-  .home-hero-section {
-    padding-top: 80px;
-    padding-bottom: 28px;
-  }
-
-  .hero-top-eyebrow {
-    font-size: 11px;
-    letter-spacing: 0.10em;
-    line-height: 1.4;
-    margin-bottom: 8px;
-  }
-
-  .hero-title-char-outer {
-    font-size: clamp(34px, 11vw, 48px);
-  }
-}
-
-@media screen and (min-width: 1280px) {
-  .hero-title-char-outer {
-    font-size: clamp(44px, 5.4vw, 76px);
-  }
-}
-
-@media screen and (min-width: 1440px) {
-  .hero-title-wrapper {
-    margin-bottom: clamp(6px, 1vh, 12px);
-  }
-
-  .hero-title-char-outer {
-    font-size: clamp(48px, 5.6vw, 80px);
-  }
-
-  .hero-content-block {
-    grid-template-columns: 1.2fr 1fr;
-  }
-
-  .button-top-text {
-    margin-bottom: clamp(10px, 1.4vh, 16px);
-  }
-}
-
-@media screen and (min-width: 1920px) {
-  .home-hero-section {
-    padding-top: clamp(80px, 9vh, 100px);
+    justify-content: center;
   }
 }

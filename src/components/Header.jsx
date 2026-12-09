@@ -59,7 +59,11 @@ export default function Header() {
     { label: 'Contacto', to: '/contacto', num: '05' },
   ];
 
-  const isOverDarkHero = location.pathname.startsWith('/propuesta') && !scrolled && !menuOpen;
+  const isArchitecturalHeroRoute =
+    location.pathname === '/' ||
+    location.pathname.startsWith('/ciudad/') ||
+    location.pathname.startsWith('/propuesta');
+  const isOverDarkHero = isArchitecturalHeroRoute && !scrolled && !menuOpen;
 
   return (
     <header className={`header-technical ${scrolled ? 'header-scrolled' : ''} ${isOverDarkHero ? 'header-over-dark' : ''}`}>
