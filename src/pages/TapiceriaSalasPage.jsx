@@ -4,6 +4,7 @@ import { sendFormSubmit } from '../lib/formSubmit';
 import { submitWixLead } from '../lib/wixCMS';
 import TapiceriaSalas3DStage from '../components/TapiceriaSalas3DStage';
 import TapiceriaSalasIsometric from '../components/TapiceriaSalasIsometric';
+import TapiceriaSalasReviews from '../components/TapiceriaSalasReviews';
 import './TapiceriaSalasPage.css';
 
 const FABRIC_SWATCHES = [
@@ -635,6 +636,9 @@ export default function TapiceriaSalasPage() {
           </div>
         </div>
       </section>
+
+      {/* ═══ SECTION 4B: APPLE 3D SPATIAL REVIEWS & FLOATING PROOF ═══ */}
+      <TapiceriaSalasReviews onApplyTextile={(tex) => setSelectedTextile(tex)} />
 
       {/* ═══ SECTION 5: TAILORED 3-STEP "COTIZADOR EXPRESS DE SALAS" ═══ */}
       <section className="ts-quote-section" id="cotizar-sala">
