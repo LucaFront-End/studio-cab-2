@@ -4,124 +4,154 @@ const FEATURED_REVIEWS = [
   {
     id: 'polanco',
     author: 'Mariana & Rodrigo C.',
-    zone: 'Polanco · CDMX',
-    piece: 'Sala en L Seccional',
+    zone: 'Polanco, CDMX',
+    piece: 'Sala en L',
+    days: '12 días',
     swatchName: 'Bouclé Marfil',
     swatchHex: '#EFE8DA',
     quoteTextile: 'Bouclé Editorial',
-    scope: 'Restauración 5 Capas + HR 35 kg',
-    days: '12 días',
     quote:
-      'Pensamos en comprar una sala nueva de casi $90 mil pesos. Grupo CAB reforzó el casco original, cambió toda la espuma y la tapizó en bouclé marfil. Quedó literalmente de galería y ahorramos más de la mitad.',
+      'Reforzaron el casco original, cambiaron la espuma y la tapizaron en bouclé marfil. Quedó de galería ahorrando más de la mitad.',
   },
   {
     id: 'roma',
     author: 'Alejandro V.',
-    zone: 'Roma Norte · CDMX',
-    piece: 'Sofá 3 Plazas + Love Seat',
+    zone: 'Roma Norte, CDMX',
+    piece: 'Sofá + Love Seat',
+    days: '11 días',
     swatchName: 'Terciopelo Bosque',
     swatchHex: '#2E4337',
     quoteTextile: 'Terciopelo Pet-Friendly',
-    scope: 'Textil Pet-Friendly + Cincha Italiana',
-    days: '11 días',
     quote:
-      'Tenemos dos gatos y la sala anterior estaba destrozada. Con el terciopelo pet-friendly y el retensado de resortes se siente firme, silenciosa y cero marcas de uñas. Llevaron el muestrario a domicilio y el trato fue impecable.',
+      'Tenemos dos gatos y este terciopelo pet-friendly sigue intacto. Con el retensado de resortes se siente firme, silenciosa y mejor que nueva.',
   },
   {
     id: 'pedregal',
     author: 'Valeria S.',
-    zone: 'Jardines del Pedregal · CDMX',
-    piece: 'Sofá Modular 4 Plazas',
+    zone: 'Pedregal, CDMX',
+    piece: 'Sofá Modular',
+    days: '14 días',
     swatchName: 'Lino Arena',
     swatchHex: '#CBB99F',
     quoteTextile: 'Lino Antimanchas',
-    scope: 'Escudo Antimanchas + Guata 250 g',
-    days: '14 días',
     quote:
-      'Se cayó café a la semana de entregarla y literalmente resbaló en gotas con un paño húmedo. Además cumplieron el día exacto de entrega con recolección y embalaje sin cobrarnos un peso extra.',
+      'Se cayó café a la semana de entregarla y resbaló en gotas con un paño húmedo. Cumplieron la fecha exacta sin cobros extra.',
   },
   {
     id: 'del-valle',
     author: 'Fernando M.',
-    zone: 'Del Valle · CDMX',
-    piece: 'Sofá Vintage + 2 Butacas',
+    zone: 'Del Valle, CDMX',
+    piece: 'Sofá + 2 Butacas',
+    days: '13 días',
     swatchName: 'Piel Cognac',
     swatchHex: '#8C4D2D',
     quoteTextile: 'Piel / Vinil Premium',
-    scope: 'Patas en Nogal + Costura Francesa',
-    days: '13 días',
     quote:
-      'Tenía una sala heredada con madera sólida increíble pero cojines totalmente hundidos. Reconstruyeron los asientos desde las bandas elásticas y las costuras en vivo quedaron milimétricas. Ya no se fabrican muebles así.',
+      'Reconstruyeron una sala heredada de madera sólida desde las bandas elásticas. Las costuras quedaron milimétricas; ya no fabrican muebles así.',
   },
   {
     id: 'condesa',
     author: 'Camila R.',
-    zone: 'Condesa · CDMX',
-    piece: 'Sofá 3 Plazas + Ottoman',
+    zone: 'Condesa, CDMX',
+    piece: 'Sofá 3 Plazas',
+    days: '10 días',
     swatchName: 'Grafito Pet-Friendly',
     swatchHex: '#363A40',
     quoteTextile: 'Terciopelo Pet-Friendly',
-    scope: 'Restauración Integral 5 Capas',
-    days: '10 días',
     quote:
-      'Mandé tres fotos por WhatsApp en la mañana y en diez minutos tenía opciones claras y cita con muestrarios físicos en mi departamento. En diez días hábiles ya estábamos estrenando sala sin movernos de casa.',
+      'Mandé fotos por WhatsApp y fueron con muestrarios a mi casa. En diez días estrenamos sala con recolección y entrega sin movernos.',
   },
 ];
 
-const MICRO_REVIEWS = [
-  { quote: 'Ahorré 45% vs. tienda y la espuma HR es otro mundo.', author: 'Sofía L. · Lomas' },
-  { quote: 'Cero rayones de perro en el textil nuevo tras 6 meses.', author: 'Diego P. · Nápoles' },
-  { quote: 'Puntuales al día y flete gratis real en CDMX.', author: 'Claudia G. · Santa Fe' },
-  { quote: 'Las costuras parecen de firma italiana, detalle milimétrico.', author: 'Héctor B. · Anzures' },
-  { quote: 'El muestrario en casa bajo nuestra luz definió todo.', author: 'Paulina T. · Coyoacán' },
-  { quote: 'Revivieron una sala en L de 12 años en solo 12 días.', author: 'Andrés K. · Juárez' },
-];
-
-const getRelativeOffset = (idx, current, total = 5) =>
-  ((idx - current + total + Math.floor(total / 2)) % total) - Math.floor(total / 2);
-
 /**
- * Apple-style 3D spatial reviews deck and infinite floating micro-reviews ribbon.
+ * Minimalist Apple sticky vertical-to-horizontal review gallery with zero card overlap.
  */
 export default function TapiceriaSalasReviews({ onApplyTextile }) {
   const [activeIdx, setActiveIdx] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
-  const centerCardRef = useRef(null);
-  const touchStartXRef = useRef(null);
+  const sectionRef = useRef(null);
+  const viewportRef = useRef(null);
+  const railRef = useRef(null);
+  const cardRefs = useRef([]);
+  const animStateRef = useRef({ targetIdx: 0, currentIdx: 0 });
+  const lastRoundedRef = useRef(0);
 
   useEffect(() => {
-    if (isPaused) return undefined;
-    const timer = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % FEATURED_REVIEWS.length);
-    }, 6000);
-    return () => clearInterval(timer);
-  }, [isPaused]);
+    const section = sectionRef.current;
+    if (!section) return undefined;
 
-  const handleStep = (dir) => {
-    setActiveIdx((prev) => (prev + dir + FEATURED_REVIEWS.length) % FEATURED_REVIEWS.length);
-  };
+    let animId = null;
 
-  const handleCardMouseMove = (e) => {
-    if (window.innerWidth <= 991 || !centerCardRef.current) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
-    const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
-    const rx = ((0.5 - ny) * 8).toFixed(2);
-    const ry = ((nx - 0.5) * 10).toFixed(2);
+    const handleScroll = () => {
+      const rect = section.getBoundingClientRect();
+      const totalScrollable = Math.max(1, rect.height - window.innerHeight);
+      const scrolled = Math.max(0, -rect.top);
+      const progress = Math.max(0, Math.min(1, scrolled / totalScrollable));
 
-    centerCardRef.current.style.setProperty('--rx', `${rx}deg`);
-    centerCardRef.current.style.setProperty('--ry', `${ry}deg`);
-    centerCardRef.current.style.setProperty('--mx', `${(nx * 100).toFixed(1)}%`);
-    centerCardRef.current.style.setProperty('--my', `${(ny * 100).toFixed(1)}%`);
-  };
+      const clamped = Math.max(0, Math.min(1, (progress - 0.07) / 0.86));
+      const target = clamped * (FEATURED_REVIEWS.length - 1);
+      animStateRef.current.targetIdx = target;
 
-  const handleCardMouseLeave = () => {
-    if (!centerCardRef.current) return;
-    centerCardRef.current.style.setProperty('--rx', '0deg');
-    centerCardRef.current.style.setProperty('--ry', '0deg');
-    centerCardRef.current.style.setProperty('--mx', '50%');
-    centerCardRef.current.style.setProperty('--my', '50%');
+      const rounded = Math.round(target);
+      if (rounded !== lastRoundedRef.current) {
+        lastRoundedRef.current = rounded;
+        setActiveIdx(rounded);
+      }
+    };
+
+    const tick = () => {
+      const state = animStateRef.current;
+      state.currentIdx += (state.targetIdx - state.currentIdx) * 0.12;
+
+      const viewport = viewportRef.current;
+      const rail = railRef.current;
+      const firstCard = cardRefs.current[0];
+
+      if (viewport && rail && firstCard) {
+        const viewportWidth = viewport.clientWidth;
+        const cardWidth = firstCard.offsetWidth;
+        const gap = window.innerWidth <= 768 ? 20 : 40;
+        const centerOffset = (viewportWidth - cardWidth) / 2;
+        const translateX = centerOffset - state.currentIdx * (cardWidth + gap);
+
+        rail.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, 0)`;
+
+        for (let i = 0; i < FEATURED_REVIEWS.length; i += 1) {
+          const cardEl = cardRefs.current[i];
+          if (!cardEl) continue;
+          const dist = Math.min(1, Math.abs(i - state.currentIdx));
+          const scale = 1 - 0.055 * dist;
+          const liftY = -6 * (1 - dist);
+          const opacity = 1 - 0.46 * dist;
+
+          cardEl.style.transform = `translate3d(0, ${liftY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          cardEl.style.opacity = opacity.toFixed(3);
+        }
+      }
+
+      animId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    animId = requestAnimationFrame(tick);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (animId) cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  const scrollToCard = (idx) => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const bounded = Math.max(0, Math.min(FEATURED_REVIEWS.length - 1, idx));
+    const totalScrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+    const targetP = 0.07 + (bounded / (FEATURED_REVIEWS.length - 1)) * 0.86;
+    window.scrollTo({
+      top: section.offsetTop + totalScrollable * targetP,
+      behavior: 'smooth',
+    });
   };
 
   const handleApplyAndScroll = (quoteTextile) => {
@@ -133,87 +163,41 @@ export default function TapiceriaSalasReviews({ onApplyTextile }) {
   };
 
   return (
-    <section
-      className="ts-reviews-section"
-      id="resenas-salas"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      <div className="ts-reviews-ambient" aria-hidden="true" />
-
-      <div className="ts-container ts-reviews-inner">
-        {/* Verified Rating Pill & Headline */}
-        <div className="ts-reviews-header">
-          <div className="ts-reviews-rating-pill">
-            <span className="ts-reviews-stars" aria-label="4.9 de 5 estrellas">
-              ★★★★★
+    <section className="ts-reviews-section" ref={sectionRef} id="resenas-salas">
+      <div className="ts-reviews-sticky">
+        <div className="ts-container">
+          <div className="ts-reviews-header">
+            <span className="ts-reviews-kicker">
+              4.9 ★ EN CDMX &nbsp;·&nbsp; +350 SALAS RENOVADAS
             </span>
-            <span className="ts-reviews-score">4.9 / 5.0</span>
-            <span className="ts-reviews-sep">·</span>
-            <span>+350 Salas Renovadas en CDMX</span>
-            <span className="ts-reviews-sep ts-hide-xs">·</span>
-            <span className="ts-hide-xs">Clientes Verificados</span>
+            <h2 className="ts-reviews-title">
+              Lo que dicen quienes <em>ya estrenaron</em>
+              <span className="ts-gold-dot">.</span>
+            </h2>
           </div>
-
-          <h2 className="ts-reviews-title">
-            Salas que vuelven a ser{' '}
-            <em>el centro de la casa</em>
-            <span className="ts-gold-dot">.</span>
-          </h2>
         </div>
 
-        {/* Interactive 3D Perspective Floating Deck */}
-        <div
-          className="ts-reviews-stage"
-          onTouchStart={(e) => {
-            if (e.touches?.[0]) touchStartXRef.current = e.touches[0].clientX;
-          }}
-          onTouchEnd={(e) => {
-            if (touchStartXRef.current === null || !e.changedTouches?.[0]) return;
-            const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
-            if (deltaX < -40) handleStep(1);
-            if (deltaX > 40) handleStep(-1);
-            touchStartXRef.current = null;
-          }}
-        >
-          {FEATURED_REVIEWS.map((review, idx) => {
-            const rel = getRelativeOffset(idx, activeIdx, FEATURED_REVIEWS.length);
-            const stateClass =
-              rel === 0
-                ? 'is-center'
-                : rel === -1
-                  ? 'is-prev'
-                  : rel === 1
-                    ? 'is-next'
-                    : 'is-far';
-            const isCenter = rel === 0;
-
-            return (
-              <article
-                key={review.id}
-                className={`ts-review-3d-card ${stateClass}`}
-                onClick={() => {
-                  if (!isCenter) setActiveIdx(idx);
-                }}
-                onMouseMove={isCenter ? handleCardMouseMove : undefined}
-                onMouseLeave={isCenter ? handleCardMouseLeave : undefined}
-                aria-hidden={Math.abs(rel) > 1}
-              >
-                <div
-                  className="ts-review-tilt-inner"
-                  ref={isCenter ? centerCardRef : null}
+        <div className="ts-reviews-viewport" ref={viewportRef}>
+          <div className="ts-reviews-rail" ref={railRef}>
+            {FEATURED_REVIEWS.map((review, idx) => {
+              const isActive = activeIdx === idx;
+              return (
+                <article
+                  key={review.id}
+                  ref={(el) => { cardRefs.current[idx] = el; }}
+                  className={`ts-review-card ${isActive ? 'is-active' : ''}`}
+                  onClick={() => {
+                    if (!isActive) scrollToCard(idx);
+                  }}
                 >
-                  <div className="ts-review-specular" aria-hidden="true" />
+                  <div className="ts-review-top">
+                    <span className="ts-review-stars" aria-label="5 de 5 estrellas">
+                      ★★★★★
+                    </span>
 
-                  <div className="ts-review-card-top">
-                    <div className="ts-review-stars-block">
-                      <span className="ts-review-card-stars">★★★★★</span>
-                      <span className="ts-review-zone">{review.zone}</span>
-                    </div>
-
-                    <div className="ts-review-swatch-badge">
+                    <div className="ts-review-fabric">
                       <span
-                        className="ts-review-swatch-orb"
+                        className="ts-review-orb"
                         style={{ backgroundColor: review.swatchHex }}
                       />
                       <span>{review.swatchName}</span>
@@ -224,54 +208,35 @@ export default function TapiceriaSalasReviews({ onApplyTextile }) {
                     “{review.quote}”
                   </blockquote>
 
-                  <div className="ts-review-meta-grid">
-                    <div className="ts-review-meta-item">
-                      <span>PIEZA</span>
-                      <strong>{review.piece}</strong>
-                    </div>
-                    <div className="ts-review-meta-item">
-                      <span>INTERVENCIÓN</span>
-                      <strong>{review.scope}</strong>
-                    </div>
-                    <div className="ts-review-meta-item">
-                      <span>ENTREGA</span>
-                      <strong>{review.days}</strong>
-                    </div>
-                  </div>
-
-                  <div className="ts-review-card-footer">
-                    <div className="ts-review-author">
+                  <div className="ts-review-bottom">
+                    <div className="ts-review-client">
                       <strong>{review.author}</strong>
-                      <span>Cliente Verificado CAB</span>
+                      <span>
+                        {review.zone} · {review.piece} · {review.days}
+                      </span>
                     </div>
 
                     <button
                       type="button"
-                      className="ts-review-apply-btn"
+                      className="ts-review-link"
                       onClick={(e) => {
                         e.stopPropagation();
                         handleApplyAndScroll(review.quoteTextile);
                       }}
                     >
-                      <span>Quiero un acabado así ↓</span>
+                      Probar este textil ↓
                     </button>
                   </div>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              );
+            })}
+          </div>
         </div>
 
-        {/* Navigation Controls */}
-        <div className="ts-reviews-controls">
-          <button
-            type="button"
-            className="ts-review-nav-btn"
-            onClick={() => handleStep(-1)}
-            aria-label="Reseña anterior"
-          >
-            ←
-          </button>
+        <div className="ts-reviews-footer-nav">
+          <span className="ts-reviews-counter">
+            {String(activeIdx + 1).padStart(2, '0')} / {String(FEATURED_REVIEWS.length).padStart(2, '0')}
+          </span>
 
           <div className="ts-review-dots" role="tablist" aria-label="Seleccionar reseña">
             {FEATURED_REVIEWS.map((r, idx) => (
@@ -282,32 +247,31 @@ export default function TapiceriaSalasReviews({ onApplyTextile }) {
                 aria-selected={activeIdx === idx}
                 aria-label={`Ver reseña de ${r.author}`}
                 className={`ts-review-dot ${activeIdx === idx ? 'is-active' : ''}`}
-                onClick={() => setActiveIdx(idx)}
+                onClick={() => scrollToCard(idx)}
               />
             ))}
           </div>
 
-          <button
-            type="button"
-            className="ts-review-nav-btn"
-            onClick={() => handleStep(1)}
-            aria-label="Siguiente reseña"
-          >
-            →
-          </button>
-        </div>
-      </div>
-
-      {/* Floating Infinite Micro-Reviews Ribbon */}
-      <div className="ts-reviews-marquee" aria-label="Más opiniones de clientes">
-        <div className="ts-reviews-track">
-          {[...MICRO_REVIEWS, ...MICRO_REVIEWS].map((item, i) => (
-            <div className="ts-micro-pill" key={`${item.author}-${i}`}>
-              <span className="ts-micro-star">★ 5.0</span>
-              <span className="ts-micro-quote">“{item.quote}”</span>
-              <span className="ts-micro-author">— {item.author}</span>
-            </div>
-          ))}
+          <div className="ts-reviews-arrows">
+            <button
+              type="button"
+              className="ts-review-nav-btn"
+              onClick={() => scrollToCard(Math.max(0, activeIdx - 1))}
+              disabled={activeIdx === 0}
+              aria-label="Reseña anterior"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="ts-review-nav-btn"
+              onClick={() => scrollToCard(Math.min(FEATURED_REVIEWS.length - 1, activeIdx + 1))}
+              disabled={activeIdx === FEATURED_REVIEWS.length - 1}
+              aria-label="Siguiente reseña"
+            >
+              →
+            </button>
+          </div>
         </div>
       </div>
     </section>

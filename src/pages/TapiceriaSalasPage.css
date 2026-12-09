@@ -1073,233 +1073,125 @@
 }
 
 /* ============================================
-   4B. APPLE 3D SPATIAL REVIEWS & MICRO RIBBON
+   4B. APPLE STICKY HORIZONTAL REVIEWS GALLERY
    ============================================ */
 .ts-reviews-section {
   position: relative;
-  background-color: #0b0d10;
-  color: #f7f2e2;
-  padding: 108px 0 96px 0;
+  height: 250vh;
+  background-color: #faf7f0;
+  border-top: 1px solid rgba(13, 15, 18, 0.06);
+}
+
+.ts-reviews-sticky {
+  position: sticky;
+  top: 72px;
+  height: calc(100svh - 72px);
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
-  border-top: 1px solid rgba(247, 242, 226, 0.08);
-  border-bottom: 1px solid rgba(247, 242, 226, 0.08);
-}
-
-.ts-reviews-ambient {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 44%, rgba(239, 191, 4, 0.085) 0%, rgba(239, 191, 4, 0.015) 38%, transparent 64%),
-    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ts-reviews-inner {
-  position: relative;
-  z-index: 2;
+  padding: 24px 0;
 }
 
 .ts-reviews-header {
   text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 680px;
+  margin: 0 auto clamp(24px, 3.8vh, 42px) auto;
 }
 
-.ts-reviews-rating-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(247, 242, 226, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+.ts-reviews-kicker {
+  display: block;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: rgba(247, 242, 226, 0.85);
-  margin-bottom: 20px;
-}
-
-.ts-reviews-stars {
-  color: var(--colors--theme-orange);
-  letter-spacing: 0.12em;
-  font-size: 12px;
-}
-
-.ts-reviews-score {
-  color: #ffffff;
-  font-weight: 800;
-}
-
-.ts-reviews-sep {
-  color: rgba(247, 242, 226, 0.32);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8a6d00;
+  margin-bottom: 12px;
 }
 
 .ts-reviews-title {
-  font-size: clamp(32px, 4.1vw, 56px);
+  font-size: clamp(30px, 3.8vw, 50px);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.08;
   letter-spacing: -0.03em;
-  color: #f7f2e2;
+  color: #0d0f12;
 }
 
 .ts-reviews-title em {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-style: italic;
-  font-weight: 300;
-  font-size: 1.08em;
-  color: #fffdf7;
+  font-weight: 400;
+  color: #3a3d42;
 }
 
-/* Interactive 3D Perspective Deck */
-.ts-reviews-stage {
-  position: relative;
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  min-height: 410px;
+.ts-reviews-viewport {
+  width: 100%;
+  overflow: visible;
+}
+
+.ts-reviews-rail {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 44px auto 32px auto;
+  align-items: stretch;
+  gap: 40px;
+  will-change: transform;
 }
 
-.ts-review-3d-card {
-  position: absolute;
-  width: min(680px, 88vw);
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+.ts-review-card {
+  flex: 0 0 min(520px, calc(100vw - 64px));
+  background: #ffffff;
+  border-radius: 30px;
+  padding: clamp(28px, 3.4vw, 44px);
+  border: 1px solid rgba(13, 15, 18, 0.06);
+  box-shadow: 0 24px 60px rgba(13, 15, 18, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 26px;
+  cursor: pointer;
   will-change: transform, opacity;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
 }
 
-.ts-review-3d-card.is-center {
-  z-index: 4;
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  pointer-events: auto;
+.ts-review-card.is-active {
+  cursor: default;
+  border-color: rgba(13, 15, 18, 0.11);
+  box-shadow: 0 30px 70px rgba(13, 15, 18, 0.075);
 }
 
-.ts-review-3d-card.is-prev {
-  z-index: 2;
-  opacity: 0.48;
-  transform: translate3d(-55%, 0, -150px) rotateY(14deg) scale(0.88);
-  cursor: pointer;
-}
-
-.ts-review-3d-card.is-next {
-  z-index: 2;
-  opacity: 0.48;
-  transform: translate3d(55%, 0, -150px) rotateY(-14deg) scale(0.88);
-  cursor: pointer;
-}
-
-.ts-review-3d-card.is-prev:hover {
-  opacity: 0.72;
-  transform: translate3d(-52%, 0, -120px) rotateY(11deg) scale(0.9);
-}
-
-.ts-review-3d-card.is-next:hover {
-  opacity: 0.72;
-  transform: translate3d(52%, 0, -120px) rotateY(-11deg) scale(0.9);
-}
-
-.ts-review-3d-card.is-far {
-  z-index: 1;
-  opacity: 0;
-  transform: translate3d(0, 0, -280px) scale(0.74);
-  pointer-events: none;
-}
-
-.ts-review-tilt-inner {
-  position: relative;
-  border-radius: 28px;
-  padding: 36px 38px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(247, 242, 226, 0.14);
-  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
-}
-
-.ts-review-3d-card.is-center:hover .ts-review-tilt-inner {
-  border-color: rgba(239, 191, 4, 0.35);
-}
-
-.ts-review-specular {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.09),
-    transparent 65%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ts-review-card-top,
-.ts-review-quote,
-.ts-review-meta-grid,
-.ts-review-card-footer {
-  position: relative;
-  z-index: 1;
-}
-
-.ts-review-card-top {
+.ts-review-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.ts-review-stars-block {
-  display: flex;
-  align-items: center;
   gap: 12px;
-  flex-wrap: wrap;
 }
 
-.ts-review-card-stars {
+.ts-review-stars {
   color: var(--colors--theme-orange);
   font-size: 13px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 
-.ts-review-zone {
-  font-family: monospace;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(247, 242, 226, 0.62);
-}
-
-.ts-review-swatch-badge {
+.ts-review-fabric {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px 6px 8px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(247, 242, 226, 0.14);
-  font-size: 11px;
+  gap: 9px;
+  font-size: 12px;
   font-weight: 600;
-  color: rgba(247, 242, 226, 0.9);
-  flex-shrink: 0;
+  color: #4b4e54;
 }
 
-.ts-review-swatch-orb {
-  width: 16px;
-  height: 16px;
+.ts-review-orb {
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  animation: tsFloatOrb 3.2s ease-in-out infinite;
+  position: relative;
+  flex-shrink: 0;
+  box-shadow:
+    inset -3px -3px 6px rgba(0, 0, 0, 0.22),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.65),
+    0 4px 10px rgba(13, 15, 18, 0.12);
+  animation: tsFloatOrb 3.6s ease-in-out infinite;
 }
 
 @keyframes tsFloatOrb {
@@ -1308,193 +1200,123 @@
 }
 
 .ts-review-quote {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(21px, 2vw, 27px);
-  font-weight: 400;
-  line-height: 1.38;
-  color: #faf7f0;
-  margin: 0 0 24px 0;
+  font-family: var(--font-family);
+  font-size: clamp(18px, 1.55vw, 22.5px);
+  font-weight: 500;
+  line-height: 1.46;
+  letter-spacing: -0.015em;
+  color: #0d0f12;
+  margin: 0;
 }
 
-.ts-review-meta-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding: 14px 0;
-  border-top: 1px solid rgba(247, 242, 226, 0.1);
-  border-bottom: 1px solid rgba(247, 242, 226, 0.1);
-  margin-bottom: 20px;
-}
-
-.ts-review-meta-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.ts-review-meta-item span {
-  font-family: monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: rgba(247, 242, 226, 0.45);
-}
-
-.ts-review-meta-item strong {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: rgba(247, 242, 226, 0.92);
-}
-
-.ts-review-card-footer {
+.ts-review-bottom {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
   gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(13, 15, 18, 0.06);
 }
 
-.ts-review-author {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.ts-review-author strong {
+.ts-review-client strong {
+  display: block;
   font-size: 14px;
   font-weight: 700;
-  color: #ffffff;
+  color: #0d0f12;
 }
 
-.ts-review-author span {
-  font-size: 11px;
-  color: rgba(247, 242, 226, 0.56);
+.ts-review-client span {
+  display: block;
+  font-size: 12px;
+  color: #72757d;
+  margin-top: 2px;
 }
 
-.ts-review-apply-btn {
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(239, 191, 4, 0.12);
-  border: 1px solid rgba(239, 191, 4, 0.45);
-  color: var(--colors--theme-orange);
+.ts-review-link {
   font-size: 12px;
   font-weight: 700;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-}
-
-.ts-review-apply-btn:hover {
-  background: var(--colors--theme-orange);
   color: #0d0f12;
-  transform: translateY(-1px);
+  opacity: 0.65;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, color 0.2s ease;
 }
 
-/* Deck Controls */
-.ts-reviews-controls {
+.ts-review-link:hover {
+  opacity: 1;
+  color: #8a6d00;
+}
+
+/* Minimalist Gallery Controller */
+.ts-reviews-footer-nav {
+  margin-top: clamp(22px, 3.2vh, 36px);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-bottom: 52px;
 }
 
-.ts-review-nav-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(247, 242, 226, 0.2);
-  background: rgba(255, 255, 255, 0.04);
-  color: #f7f2e2;
-  font-size: 15px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
-}
-
-.ts-review-nav-btn:hover {
-  border-color: var(--colors--theme-orange);
-  background: var(--colors--theme-orange);
-  color: #0d0f12;
+.ts-reviews-counter {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #5b5e66;
 }
 
 .ts-review-dots {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .ts-review-dot {
-  width: 20px;
+  width: 18px;
   height: 4px;
   border-radius: 99px;
-  background: rgba(247, 242, 226, 0.22);
+  background: rgba(13, 15, 18, 0.14);
   transition: width 0.35s ease, background-color 0.35s ease;
 }
 
 .ts-review-dot.is-active {
-  width: 40px;
+  width: 36px;
   background-color: var(--colors--theme-orange);
 }
 
-/* Floating Infinite Micro-Reviews Ribbon */
-.ts-reviews-marquee {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-}
-
-.ts-reviews-track {
+.ts-reviews-arrows {
   display: flex;
   align-items: center;
-  gap: 16px;
-  width: max-content;
-  animation: tsMarqueeScroll 38s linear infinite;
+  gap: 8px;
 }
 
-.ts-reviews-section:hover .ts-reviews-track {
-  animation-play-state: paused;
-}
-
-@keyframes tsMarqueeScroll {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(-50%, 0, 0); }
-}
-
-.ts-micro-pill {
-  display: inline-flex;
+.ts-review-nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(13, 15, 18, 0.15);
+  background: transparent;
+  color: #0d0f12;
+  font-size: 14px;
+  display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(247, 242, 226, 0.11);
-  white-space: nowrap;
-  font-size: 12.5px;
-  color: rgba(247, 242, 226, 0.85);
+  justify-content: center;
+  transition: border-color 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
 }
 
-.ts-micro-star {
-  font-family: monospace;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--colors--theme-orange);
+.ts-review-nav-btn:hover:not(:disabled) {
+  border-color: #0d0f12;
+  background: #ffffff;
 }
 
-.ts-micro-quote {
-  color: #f7f2e2;
-}
-
-.ts-micro-author {
-  font-size: 11.5px;
-  color: rgba(247, 242, 226, 0.55);
+.ts-review-nav-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 /* ============================================
    5. TAILORED 3-STEP EXPRESS QUOTE FORM
    ============================================ */
 .ts-quote-section {
-  padding: 96px 0 110px 0;
+  padding: 48px 0 110px 0;
   background-color: #faf7f0;
 }
 
@@ -1984,29 +1806,6 @@
     grid-column: span 12;
   }
 
-  .ts-reviews-stage {
-    min-height: 0;
-    margin: 32px auto 24px auto;
-  }
-
-  .ts-review-3d-card.is-center {
-    position: relative;
-    width: 100%;
-    max-width: 620px;
-  }
-
-  .ts-review-3d-card.is-prev,
-  .ts-review-3d-card.is-next,
-  .ts-review-3d-card.is-far {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .ts-review-tilt-inner {
-    padding: 26px 24px;
-    transform: none !important;
-  }
-
   .ts-depth-grid {
     grid-template-columns: 1fr;
   }
@@ -2063,32 +1862,32 @@
     border-radius: 18px;
   }
 
-  .ts-hide-xs {
-    display: none;
-  }
-
   .ts-reviews-section {
-    padding: 76px 0 68px 0;
+    height: 220vh;
   }
 
-  .ts-review-card-top,
-  .ts-review-card-footer {
+  .ts-reviews-sticky {
+    top: 64px;
+    height: calc(100svh - 64px);
+    min-height: 500px;
+  }
+
+  .ts-reviews-rail {
+    gap: 20px;
+  }
+
+  .ts-review-card {
+    gap: 20px;
+    border-radius: 24px;
+  }
+
+  .ts-review-bottom {
     flex-direction: column;
     align-items: flex-start;
   }
 
-  .ts-review-meta-grid {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .ts-review-apply-btn {
-    width: 100%;
-    text-align: center;
-  }
-
   .ts-quote-section {
-    padding: 64px 0 96px 0;
+    padding: 36px 0 96px 0;
   }
 }
 
