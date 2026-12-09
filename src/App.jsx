@@ -9,6 +9,7 @@ import CartDrawer from './components/CartDrawer';
 
 import HomePage from './pages/HomePage';
 import PropuestaPage from './pages/PropuestaPage';
+import TapiceriaSalasPage from './pages/TapiceriaSalasPage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
 import ServiceDetailPage from './pages/ServiceDetailPage';
@@ -47,6 +48,8 @@ function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/propuesta" element={<PropuestaPage />} />
+            <Route path="/tapiceria-de-salas" element={<TapiceriaSalasPage />} />
+            <Route path="/servicios/tapiceria-de-salas" element={<TapiceriaSalasPage />} />
             <Route path="/nosotros" element={<AboutPage />} />
             <Route path="/servicios" element={<ServicesPage />} />
             <Route path="/servicios/:id" element={<ServiceDetailPage />} />

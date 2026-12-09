@@ -26,7 +26,12 @@ export default function WhatsAppButton() {
     }
   }
 
-  // 2. Landings de Tapicería (/tapiceria/:slug o /servicios/tapiceria/:slug)
+  // 2. Landing dedicada Tapicería de Salas (/tapiceria-de-salas)
+  else if (pathname.startsWith('/tapiceria-de-salas') || pathname.startsWith('/servicios/tapiceria-de-salas')) {
+    customWaUrl = `https://wa.me/525516406963?text=${encodeURIComponent('SW- Hola Studio CAB. Quiero cotizar el retapizado de mi sala (te comparto fotos).')}`;
+  }
+
+  // 3. Landings de Tapicería (/tapiceria/:slug o /servicios/tapiceria/:slug)
   else if (pathname.startsWith('/tapiceria/') || pathname.startsWith('/servicios/tapiceria/')) {
     const slug = decodeURIComponent(pathname.replace(/\/servicios\/tapiceria\/|\/tapiceria\//, '').split('/')[0]);
     const matchedTap = (landingTapicerias || []).find(item => {
